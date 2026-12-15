@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#3DB7FF">
+  <meta name="description" content="A big-letter spelling game for toddlers.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Word Pals">
+  <title>Word Pals</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <img id="picture" alt="">
+  <div id="cheer-emoji" class="cheer-emoji emoji" hidden>🐱</div>
+  <div class="sky scene-sky" id="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+  </div>
+
+  <div id="app">
+    <header class="top">
+      <div class="star-pill" id="star-pill">⭐ <span id="star-count">0</span></div>
+      <div class="top-actions">
+        <button id="mute" class="icon-btn" type="button" aria-label="Sound is on">🔊</button>
+        <button id="grownups" class="icon-btn hold" type="button" aria-label="Grown-ups, press and hold">
+          <span>🐾</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="screen-start" class="screen">
+      <div id="mascot" class="mascot">🐶</div>
+      <h1>Word Pals</h1>
+      <button id="play" class="play" type="button">Play</button>
+    </section>
+
+    <section id="screen-game" class="screen board" hidden>
+      <div class="emoji-wrap" aria-hidden="true"></div>
+      <div id="pips" class="pips" aria-hidden="true"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <div class="playmat">
+        <div id="slots" class="slots"></div>
+        <div id="tray" class="tray"></div>
+      </div>
+      <button id="hear" class="hear" type="button" aria-label="Hear the word">🔊</button>
+    </section>
+
+    <section id="screen-parent" class="screen" hidden>
+      <div class="sheet">
+        <button id="back-to-play" class="play parent-play" type="button">Play</button>
+        <h2 id="parent-title">Buddy</h2>
+        <p class="stars-big" id="parent-stars">⭐ 0</p>
+        <p id="parent-level" class="level"></p>
+        <h3>Words he can spell</h3>
+        <div id="mastered" class="chips"></div>
+        <h3>Who is playing</h3>
+        <div id="child-switch" class="avatars"></div>
+        <label class="field">Name
+          <input id="child-name" maxlength="16" autocomplete="off" enterkeyhint="done">
+        </label>
+        <div id="avatar-pick" class="avatars"></div>
+        <div class="row">
+          <button id="add-child" class="choice" type="button">Add child</button>
+          <button id="remove-child" class="choice" type="button">Remove</button>
+        </div>
+        <h3>Word lengths</h3>
+        <div class="row" id="length-toggles">
+          <button type="button" data-length="3">3 letters</button>
+          <button type="button" data-length="4">4 letters</button>
+        </div>
+        <button id="letter-talk" class="choice wide on" type="button">Letters: sound and name</button>
+        <button id="music" class="choice wide" type="button">Quiet music: off</button>
+        <button id="reset" class="choice wide danger" type="button">Reset progress</button>
+        <p class="hint">Hold the paw for 3 seconds anytime to open this page.</p>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
